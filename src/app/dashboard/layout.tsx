@@ -11,7 +11,8 @@ import {
   History, 
   Users, 
   LogOut,
-  Bell
+  Bell,
+  Home
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -32,6 +33,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
     <RestaurantProvider>
       <div className="flex h-screen bg-background overflow-hidden">
+        {/* Barra Lateral */}
         <aside className="w-64 border-r border-border bg-card flex flex-col shadow-xl">
           <div className="p-6">
             <Link href="/" className="flex flex-col gap-1">
@@ -74,11 +76,22 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
         </aside>
 
+        {/* Contenido Principal */}
         <div className="flex-1 flex flex-col min-w-0">
           <header className="h-16 border-b border-border bg-card flex items-center justify-between px-8 z-20">
-            <h2 className="text-xl font-headline text-primary font-bold">
-              {MENU_NAVEGACION.find(item => item.href === pathname)?.name || 'Panel de Gestión'}
-            </h2>
+            <div className="flex items-center gap-6">
+              <Button asChild variant="outline" size="sm" className="hidden md:flex items-center gap-2 border-primary/30 text-primary hover:bg-primary/10">
+                <Link href="/">
+                  <Home className="w-4 h-4" />
+                  Volver al Inicio
+                </Link>
+              </Button>
+              <div className="h-6 w-px bg-border hidden md:block" />
+              <h2 className="text-xl font-headline text-primary font-bold">
+                {MENU_NAVEGACION.find(item => item.href === pathname)?.name || 'Panel de Gestión'}
+              </h2>
+            </div>
+            
             <div className="flex items-center gap-4">
                <Button variant="ghost" size="icon" className="relative">
                   <Bell className="w-5 h-5 text-muted-foreground" />
@@ -88,6 +101,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                <span className="text-sm text-muted-foreground font-medium uppercase tracking-widest text-[10px]">Servicio Sección A</span>
             </div>
           </header>
+          
           <main className="flex-1 overflow-auto p-8 relative bg-[#1c1a19]">
             {children}
           </main>
