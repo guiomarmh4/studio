@@ -35,8 +35,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <aside className="w-64 border-r border-border bg-card flex flex-col shadow-xl">
           <div className="p-6">
             <Link href="/" className="flex flex-col gap-1">
-              <span className="text-lg font-headline text-primary font-bold tracking-tighter leading-tight">Grupo sabores del Peru</span>
-              <span className="text-xs text-muted-foreground uppercase tracking-[0.2em] font-bold">Connect</span>
+              <span className="text-lg font-headline text-primary font-bold tracking-tighter leading-tight">Grupo sabores del Peru-connect</span>
             </Link>
           </div>
 
