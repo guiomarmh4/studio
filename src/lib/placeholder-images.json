@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-restaurant",
+      "description": "Luxurious restaurant interior",
+      "imageUrl": "https://picsum.photos/seed/restaurant1/1920/1080",
+      "imageHint": "restaurant interior"
+    },
+    {
+      "id": "steak",
+      "description": "Gourmet ribeye steak",
+      "imageUrl": "https://picsum.photos/seed/steak1/400/300",
+      "imageHint": "steak dinner"
+    },
+    {
+      "id": "wine",
+      "description": "Aged red wine bottle",
+      "imageUrl": "https://picsum.photos/seed/wine1/400/300",
+      "imageHint": "wine bottle"
+    }
+  ]
 }

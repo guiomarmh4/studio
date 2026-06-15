@@ -1,0 +1,100 @@
+"use client";
+
+import { RestaurantProvider } from '@/app/lib/store';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { 
+  LayoutDashboard, 
+  Utensils, 
+  ChefHat, 
+  Receipt, 
+  History, 
+  Users, 
+  LogOut,
+  Bell
+} from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+
+const NAV_ITEMS = [
+  { name: 'Overview', href: '/dashboard', icon: LayoutDashboard },
+  { name: 'Orders', href: '/dashboard/orders', icon: Utensils },
+  { name: 'Kitchen', href: '/dashboard/kitchen', icon: ChefHat },
+  { name: 'Billing', href: '/dashboard/billing', icon: Receipt },
+  { name: 'Archive', href: '/dashboard/history', icon: History },
+  { name: 'Clients', href: '/dashboard/clients', icon: Users },
+];
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+
+  return (
+    <RestaurantProvider>
+      <div className="flex h-screen bg-background overflow-hidden">
+        {/* Sidebar */}
+        <aside className="w-64 border-r border-border bg-card flex flex-col">
+          <div className="p-6">
+            <Link href="/" className="flex items-center gap-2">
+              <span className="text-2xl font-headline text-primary">GastroConnect</span>
+            </Link>
+          </div>
+
+          <nav className="flex-1 px-4 space-y-1">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "flex items-center gap-3 px-4 py-3 rounded-md text-sm transition-colors font-medium",
+                  pathname === item.href 
+                    ? "bg-primary/10 text-primary" 
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                <item.icon className="w-5 h-5" />
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="p-4 border-t border-border mt-auto">
+             <div className="flex items-center gap-3 p-2 rounded-lg bg-muted/30">
+                <Avatar className="h-9 w-9 border-2 border-primary">
+                  <AvatarImage src="https://picsum.photos/seed/maitre/100/100" />
+                  <AvatarFallback>MD</AvatarFallback>
+                </Avatar>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-bold truncate">Julian V.</p>
+                  <p className="text-xs text-muted-foreground truncate">Maitre d'</p>
+                </div>
+                <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive">
+                  <LogOut className="w-4 h-4" />
+                </Button>
+             </div>
+          </div>
+        </aside>
+
+        {/* Main Content Area */}
+        <div className="flex-1 flex flex-col min-w-0">
+          <header className="h-16 border-b border-border bg-card flex items-center justify-between px-8">
+            <h2 className="text-xl font-headline text-primary">
+              {NAV_ITEMS.find(item => item.href === pathname)?.name || 'Dashboard'}
+            </h2>
+            <div className="flex items-center gap-4">
+               <Button variant="ghost" size="icon" className="relative">
+                  <Bell className="w-5 h-5 text-muted-foreground" />
+                  <span className="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full border-2 border-card" />
+               </Button>
+               <div className="h-8 w-px bg-border" />
+               <span className="text-sm text-muted-foreground font-medium">Service Area A</span>
+            </div>
+          </header>
+          <main className="flex-1 overflow-auto p-8 relative">
+            {children}
+          </main>
+        </div>
+      </div>
+    </RestaurantProvider>
+  );
+}
