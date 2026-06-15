@@ -13,7 +13,7 @@ export default function HistoryPage() {
 
   const handleExport = () => {
     if (invoices.length === 0) {
-      toast({ title: "Sin datos", description: "No hay facturas para exportar.", variant: "destructive" });
+      toast({ title: "Sin datos", description: "No hay documentos para exportar.", variant: "destructive" });
       return;
     }
     
@@ -28,16 +28,16 @@ export default function HistoryPage() {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
     
-    toast({ title: "Exportación exitosa", description: "El log de auditoría ha sido descargado." });
+    toast({ title: "Exportación exitosa", description: "El archivo de auditoría ha sido generado." });
   };
 
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h3 className="text-2xl font-headline text-primary">Archivo de Historial de Documentos</h3>
+        <h3 className="text-2xl font-headline text-primary">Historial de Documentos Emitidos</h3>
         <div className="flex gap-2">
            <Button variant="outline" size="sm" className="border-border" onClick={handleExport}>
-              <Download className="w-4 h-4 mr-2" /> Exportar Log de Auditoría
+              <Download className="w-4 h-4 mr-2" /> Exportar Auditoría
            </Button>
         </div>
       </div>

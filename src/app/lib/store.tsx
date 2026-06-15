@@ -1,21 +1,21 @@
 "use client";
 
 import React, { createContext, useContext, useState, useCallback } from 'react';
-import { Order, MenuItem, Client, Invoice, OrderItem } from './types';
+import { Pedido, ItemMenu, Cliente, Factura, ItemPedido } from './types';
 
 interface RestaurantContextType {
-  orders: Order[];
-  activeOrders: Order[];
-  clients: Client[];
-  invoices: Invoice[];
-  menuItems: MenuItem[];
-  createOrder: (tableId: number, items: OrderItem[], customerName?: string) => void;
-  updateOrderStatus: (orderId: string, status: Order['status']) => void;
-  addClient: (client: Client) => void;
-  createInvoice: (invoice: Omit<Invoice, 'id' | 'date'>) => void;
+  orders: Pedido[];
+  activeOrders: Pedido[];
+  clients: Cliente[];
+  invoices: Factura[];
+  menuItems: ItemMenu[];
+  createOrder: (tableId: number, items: ItemPedido[], customerName?: string) => void;
+  updateOrderStatus: (orderId: string, status: Pedido['status']) => void;
+  addClient: (client: Cliente) => void;
+  createInvoice: (invoice: Omit<Factura, 'id' | 'date'>) => void;
 }
 
-const MENU: MenuItem[] = [
+const MENU: ItemMenu[] = [
   { id: '1', name: 'Ribeye de Wagyu', price: 85, category: 'Principal' },
   { id: '2', name: 'Risotto de Trufa Negra', price: 42, category: 'Principal' },
   { id: '3', name: 'Bisque de Langosta', price: 24, category: 'Entrada' },
@@ -29,15 +29,15 @@ const MENU: MenuItem[] = [
 const RestaurantContext = createContext<RestaurantContextType | undefined>(undefined);
 
 export const RestaurantProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [clients, setClients] = useState<Client[]>([
+  const [orders, setOrders] = useState<Pedido[]>([]);
+  const [clients, setClients] = useState<Cliente[]>([
     { id: 'c1', name: 'Aurelio Smith', email: 'asmith@ejemplo.com', taxId: '20123456789', address: 'Calle Gourmet 123, Lima.' }
   ]);
-  const [invoices, setInvoices] = useState<Invoice[]>([]);
+  const [invoices, setInvoices] = useState<Factura[]>([]);
 
-  const createOrder = useCallback((tableId: number, items: OrderItem[], customerName?: string) => {
+  const createOrder = useCallback((tableId: number, items: ItemPedido[], customerName?: string) => {
     const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    const newOrder: Order = {
+    const newOrder: Pedido = {
       id: `ped-${Date.now()}`,
       tableId,
       items,
@@ -49,22 +49,21 @@ export const RestaurantProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setOrders(prev => [newOrder, ...prev]);
   }, []);
 
-  const updateOrderStatus = useCallback((orderId: string, status: Order['status']) => {
+  const updateOrderStatus = useCallback((orderId: string, status: Pedido['status']) => {
     setOrders(prev => prev.map(o => o.id === orderId ? { ...o, status } : o));
   }, []);
 
-  const addClient = useCallback((client: Client) => {
+  const addClient = useCallback((client: Cliente) => {
     setClients(prev => [...prev, client]);
   }, []);
 
-  const createInvoice = useCallback((invoice: Omit<Invoice, 'id' | 'date'>) => {
-    const newInvoice: Invoice = {
+  const createInvoice = useCallback((invoice: Omit<Factura, 'id' | 'date'>) => {
+    const newInvoice: Factura = {
       ...invoice,
       id: `fac-${Date.now()}`,
       date: new Date(),
     };
     setInvoices(prev => [newInvoice, ...prev]);
-    // Marcar pedido como entregado (finalizado) si no lo estaba
     updateOrderStatus(invoice.orderId, 'delivered');
   }, [updateOrderStatus]);
 

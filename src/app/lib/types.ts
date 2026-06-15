@@ -1,27 +1,27 @@
-export type TableStatus = 'available' | 'occupied' | 'reserved' | 'cleaning';
+export type EstadoMesa = 'disponible' | 'ocupada' | 'reservada' | 'limpieza';
 
-export interface MenuItem {
+export interface ItemMenu {
   id: string;
   name: string;
   price: number;
   category: 'Entrada' | 'Principal' | 'Postre' | 'Bebida' | 'Vino';
 }
 
-export interface OrderItem extends MenuItem {
+export interface ItemPedido extends ItemMenu {
   quantity: number;
 }
 
-export interface Order {
+export interface Pedido {
   id: string;
   tableId: number;
-  items: OrderItem[];
+  items: ItemPedido[];
   status: 'pending' | 'preparing' | 'ready' | 'delivered';
   timestamp: Date;
   customerName?: string;
   total: number;
 }
 
-export interface Client {
+export interface Cliente {
   id: string;
   name: string;
   email: string;
@@ -29,7 +29,7 @@ export interface Client {
   address: string;
 }
 
-export interface Invoice {
+export interface Factura {
   id: string;
   orderId: string;
   clientId: string;

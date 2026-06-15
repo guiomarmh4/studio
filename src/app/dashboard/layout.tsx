@@ -22,7 +22,7 @@ const MENU_NAVEGACION = [
   { name: 'Pedidos', href: '/dashboard/orders', icon: Utensils },
   { name: 'Cocina', href: '/dashboard/kitchen', icon: ChefHat },
   { name: 'Facturación', href: '/dashboard/billing', icon: Receipt },
-  { name: 'Archivo', href: '/dashboard/history', icon: History },
+  { name: 'Historial', href: '/dashboard/history', icon: History },
   { name: 'Clientes', href: '/dashboard/clients', icon: Users },
 ];
 
@@ -32,7 +32,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
     <RestaurantProvider>
       <div className="flex h-screen bg-background overflow-hidden">
-        {/* Barra Lateral */}
         <aside className="w-64 border-r border-border bg-card flex flex-col shadow-xl">
           <div className="p-6">
             <Link href="/" className="flex items-center gap-2">
@@ -75,7 +74,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
         </aside>
 
-        {/* Área de Contenido Principal */}
         <div className="flex-1 flex flex-col min-w-0">
           <header className="h-16 border-b border-border bg-card flex items-center justify-between px-8 z-20">
             <h2 className="text-xl font-headline text-primary font-bold">
