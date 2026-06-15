@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { useRestaurant } from '@/app/lib/store';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Receipt, FileText, UserPlus, Search, Check } from 'lucide-react';
+import { Receipt, FileText, UserPlus, Check } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 export default function BillingPage() {
   const { orders, clients, createInvoice } = useRestaurant();
@@ -22,7 +22,7 @@ export default function BillingPage() {
   const handleGenerate = () => {
     if (!selectedOrder) return;
     if (invoiceType === 'factura' && !selectedClient) {
-      toast({ title: "Client Required", description: "Select a client for Factura generation.", variant: "destructive" });
+      toast({ title: "Cliente Requerido", description: "Seleccione un cliente para generar la Factura.", variant: "destructive" });
       return;
     }
 
@@ -33,7 +33,7 @@ export default function BillingPage() {
       total: currentOrder?.total || 0,
     });
 
-    toast({ title: "Invoice Generated", description: `${invoiceType.toUpperCase()} successfully created.` });
+    toast({ title: "Documento Generado", description: `${invoiceType.toUpperCase()} creada con éxito.` });
     setSelectedOrder(null);
     setSelectedClient(null);
   };
@@ -41,18 +41,18 @@ export default function BillingPage() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <div className="space-y-6">
-        <h3 className="text-2xl font-headline text-primary">Pending Fulfillment</h3>
+        <h3 className="text-2xl font-headline text-primary">Cumplimiento Pendiente</h3>
         <Card className="border-border bg-card">
           <CardHeader>
-            <CardTitle className="text-lg">Select Delivered Order</CardTitle>
+            <CardTitle className="text-lg">Seleccionar Pedido Entregado</CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Table</TableHead>
-                  <TableHead>Customer</TableHead>
-                  <TableHead>Amount</TableHead>
+                  <TableHead>Mesa</TableHead>
+                  <TableHead>Cliente</TableHead>
+                  <TableHead>Monto</TableHead>
                   <TableHead></TableHead>
                 </TableRow>
               </TableHeader>
@@ -60,7 +60,7 @@ export default function BillingPage() {
                 {pendingBilling.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={4} className="text-center py-8 text-muted-foreground italic">
-                      No delivered orders awaiting billing.
+                      No hay pedidos entregados esperando facturación.
                     </TableCell>
                   </TableRow>
                 ) : (
@@ -71,7 +71,7 @@ export default function BillingPage() {
                       onClick={() => setSelectedOrder(order.id)}
                     >
                       <TableCell className="font-bold">{order.tableId}</TableCell>
-                      <TableCell>{order.customerName || 'Walk-in'}</TableCell>
+                      <TableCell>{order.customerName || 'Caminante'}</TableCell>
                       <TableCell className="font-bold text-primary">${order.total}</TableCell>
                       <TableCell>
                         {selectedOrder === order.id && <Check className="w-4 h-4 text-primary" />}
@@ -86,11 +86,11 @@ export default function BillingPage() {
       </div>
 
       <div className="space-y-6">
-        <h3 className="text-2xl font-headline text-accent">Document Configuration</h3>
+        <h3 className="text-2xl font-headline text-accent">Configuración de Documento</h3>
         <Card className="border-border bg-card">
           <CardContent className="p-6 space-y-6">
             <div className="space-y-4">
-              <label className="text-sm font-bold uppercase tracking-widest opacity-70">Document Type</label>
+              <label className="text-sm font-bold uppercase tracking-widest opacity-70">Tipo de Documento</label>
               <div className="flex gap-4">
                 <Button 
                   variant={invoiceType === 'boleta' ? 'default' : 'outline'}
@@ -112,14 +112,14 @@ export default function BillingPage() {
             {invoiceType === 'factura' && (
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
-                  <label className="text-sm font-bold uppercase tracking-widest opacity-70">Associate Client</label>
+                  <label className="text-sm font-bold uppercase tracking-widest opacity-70">Asociar Cliente</label>
                   <Button variant="link" className="text-accent p-0 h-auto text-xs">
-                    <UserPlus className="w-3 h-3 mr-1" /> Register New
+                    <UserPlus className="w-3 h-3 mr-1" /> Registrar Nuevo
                   </Button>
                 </div>
                 <Select onValueChange={setSelectedClient}>
                   <SelectTrigger className="bg-background border-border">
-                    <SelectValue placeholder="Search registered clients..." />
+                    <SelectValue placeholder="Buscar cliente registrado..." />
                   </SelectTrigger>
                   <SelectContent>
                     {clients.map(client => (
@@ -136,11 +136,11 @@ export default function BillingPage() {
                 <span>${(currentOrder?.total || 0).toFixed(2)}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-sm font-bold text-muted-foreground uppercase">Tax (18%)</span>
+                <span className="text-sm font-bold text-muted-foreground uppercase">Impuestos (18%)</span>
                 <span>${((currentOrder?.total || 0) * 0.18).toFixed(2)}</span>
               </div>
               <div className="flex justify-between items-center text-xl font-bold">
-                <span className="text-primary">Total Payable</span>
+                <span className="text-primary">Total a Pagar</span>
                 <span className="text-primary">${((currentOrder?.total || 0) * 1.18).toFixed(2)}</span>
               </div>
               <Button 
@@ -151,7 +151,7 @@ export default function BillingPage() {
                 disabled={!selectedOrder}
                 onClick={handleGenerate}
               >
-                FINALIZE & PRINT {invoiceType.toUpperCase()}
+                FINALIZAR E IMPRIMIR {invoiceType.toUpperCase()}
               </Button>
             </div>
           </CardContent>
@@ -160,5 +160,3 @@ export default function BillingPage() {
     </div>
   );
 }
-
-import { cn } from '@/lib/utils';

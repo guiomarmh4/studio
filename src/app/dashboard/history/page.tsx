@@ -1,7 +1,7 @@
 "use client";
 
 import { useRestaurant } from '@/app/lib/store';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -13,10 +13,10 @@ export default function HistoryPage() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h3 className="text-2xl font-headline text-primary">Document History Archive</h3>
+        <h3 className="text-2xl font-headline text-primary">Archivo de Historial de Documentos</h3>
         <div className="flex gap-2">
            <Button variant="outline" size="sm" className="border-border">
-              <Download className="w-4 h-4 mr-2" /> Export Audit Log
+              <Download className="w-4 h-4 mr-2" /> Exportar Log de Auditoría
            </Button>
         </div>
       </div>
@@ -26,19 +26,19 @@ export default function HistoryPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Doc ID</TableHead>
-                <TableHead>Date & Time</TableHead>
-                <TableHead>Client</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Amount</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead>ID Doc</TableHead>
+                <TableHead>Fecha y Hora</TableHead>
+                <TableHead>Cliente</TableHead>
+                <TableHead>Tipo</TableHead>
+                <TableHead>Monto</TableHead>
+                <TableHead className="text-right">Acciones</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {invoices.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={6} className="text-center py-12 text-muted-foreground italic">
-                    The document archive is currently empty.
+                    El archivo de documentos está actualmente vacío.
                   </TableCell>
                 </TableRow>
               ) : (
@@ -48,7 +48,7 @@ export default function HistoryPage() {
                     <TableRow key={inv.id}>
                       <TableCell className="font-mono text-xs text-muted-foreground">{inv.id}</TableCell>
                       <TableCell>{new Date(inv.date).toLocaleDateString()} {new Date(inv.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</TableCell>
-                      <TableCell>{client?.name || 'Standard Guest'}</TableCell>
+                      <TableCell>{client?.name || 'Huésped Estándar'}</TableCell>
                       <TableCell>
                         <Badge variant={inv.type === 'factura' ? 'default' : 'secondary'} className={inv.type === 'factura' ? 'bg-accent text-white' : ''}>
                           {inv.type.toUpperCase()}

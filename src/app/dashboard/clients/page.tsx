@@ -1,11 +1,11 @@
 "use client";
 
 import { useRestaurant } from '@/app/lib/store';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { UserPlus, Search, Edit2, Trash2, Mail } from 'lucide-react';
+import { UserPlus, Search, Edit2, Mail } from 'lucide-react';
 
 export default function ClientsPage() {
   const { clients } = useRestaurant();
@@ -13,16 +13,16 @@ export default function ClientsPage() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h3 className="text-2xl font-headline text-primary">Client Data Hub</h3>
+        <h3 className="text-2xl font-headline text-primary">Centro de Datos de Clientes</h3>
         <Button className="bg-primary hover:bg-primary/80 text-primary-foreground font-bold">
-          <UserPlus className="w-4 h-4 mr-2" /> Register New Client
+          <UserPlus className="w-4 h-4 mr-2" /> Registrar Nuevo Cliente
         </Button>
       </div>
 
       <div className="flex gap-4 mb-6">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input placeholder="Search by name, Tax ID or email..." className="pl-10 bg-card border-border" />
+          <Input placeholder="Buscar por nombre, RUC/DNI o email..." className="pl-10 bg-card border-border" />
         </div>
       </div>
 
@@ -31,11 +31,11 @@ export default function ClientsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Client Name</TableHead>
-                <TableHead>Tax ID (RUC/DNI)</TableHead>
-                <TableHead>Email Contact</TableHead>
-                <TableHead>Primary Address</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead>Nombre del Cliente</TableHead>
+                <TableHead>ID Fiscal (RUC/DNI)</TableHead>
+                <TableHead>Contacto Email</TableHead>
+                <TableHead>Dirección Principal</TableHead>
+                <TableHead className="text-right">Acciones</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

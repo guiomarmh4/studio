@@ -18,12 +18,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
 const NAV_ITEMS = [
-  { name: 'Overview', href: '/dashboard', icon: LayoutDashboard },
-  { name: 'Orders', href: '/dashboard/orders', icon: Utensils },
-  { name: 'Kitchen', href: '/dashboard/kitchen', icon: ChefHat },
-  { name: 'Billing', href: '/dashboard/billing', icon: Receipt },
-  { name: 'Archive', href: '/dashboard/history', icon: History },
-  { name: 'Clients', href: '/dashboard/clients', icon: Users },
+  { name: 'Resumen', href: '/dashboard', icon: LayoutDashboard },
+  { name: 'Pedidos', href: '/dashboard/orders', icon: Utensils },
+  { name: 'Cocina', href: '/dashboard/kitchen', icon: ChefHat },
+  { name: 'Facturación', href: '/dashboard/billing', icon: Receipt },
+  { name: 'Archivo', href: '/dashboard/history', icon: History },
+  { name: 'Clientes', href: '/dashboard/clients', icon: Users },
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -62,7 +62,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
              <div className="flex items-center gap-3 p-2 rounded-lg bg-muted/30">
                 <Avatar className="h-9 w-9 border-2 border-primary">
                   <AvatarImage src="https://picsum.photos/seed/maitre/100/100" />
-                  <AvatarFallback>MD</AvatarFallback>
+                  <AvatarFallback>JV</AvatarFallback>
                 </Avatar>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-bold truncate">Julian V.</p>
@@ -79,7 +79,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className="flex-1 flex flex-col min-w-0">
           <header className="h-16 border-b border-border bg-card flex items-center justify-between px-8">
             <h2 className="text-xl font-headline text-primary">
-              {NAV_ITEMS.find(item => item.href === pathname)?.name || 'Dashboard'}
+              {NAV_ITEMS.find(item => item.href === pathname)?.name || 'Panel de Control'}
             </h2>
             <div className="flex items-center gap-4">
                <Button variant="ghost" size="icon" className="relative">
@@ -87,7 +87,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   <span className="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full border-2 border-card" />
                </Button>
                <div className="h-8 w-px bg-border" />
-               <span className="text-sm text-muted-foreground font-medium">Service Area A</span>
+               <span className="text-sm text-muted-foreground font-medium">Área de Servicio A</span>
             </div>
           </header>
           <main className="flex-1 overflow-auto p-8 relative">

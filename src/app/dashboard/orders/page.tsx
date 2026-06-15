@@ -6,9 +6,10 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Plus, Minus, Send, Sparkles } from 'lucide-react';
+import { Plus, Minus, Send, Sparkles, Utensils } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { suggestMenuItemPairings } from '@/ai/flows/suggest-menu-item-pairings';
+import { cn } from '@/lib/utils';
 
 const TABLES = Array.from({ length: 12 }, (_, i) => i + 1);
 
@@ -21,7 +22,7 @@ export default function OrdersPage() {
   const [isAiLoading, setIsAiLoading] = useState(false);
 
   const getTableStatus = (id: number) => {
-    return activeOrders.some(o => o.tableId === id) ? 'occupied' : 'available';
+    return activeOrders.some(o => o.tableId === id) ? 'ocupada' : 'disponible';
   };
 
   const addToCart = (id: string) => {
@@ -48,8 +49,8 @@ export default function OrdersPage() {
     if (!selectedTable || cartItems.length === 0) return;
     createOrder(selectedTable, cartItems, customerName);
     toast({
-      title: "Order Dispatched",
-      description: `Order for Table ${selectedTable} has been sent to the kitchen stream.`,
+      title: "Pedido Enviado",
+      description: `El pedido para la Mesa ${selectedTable} ha sido enviado a cocina.`,
     });
     setCurrentCart({});
     setSelectedTable(null);
@@ -64,7 +65,7 @@ export default function OrdersPage() {
       const res = await suggestMenuItemPairings({ orderItems: cartItems.map(i => i.name) });
       setAiSuggestions({ complementary: res.complementaryItems, reasoning: res.reasoning });
     } catch (err) {
-      toast({ title: "AI Error", description: "Could not fetch suggestions", variant: "destructive" });
+      toast({ title: "Error de IA", description: "No se pudieron obtener sugerencias", variant: "destructive" });
     } finally {
       setIsAiLoading(false);
     }
@@ -74,7 +75,7 @@ export default function OrdersPage() {
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 h-full">
       {/* Table Grid */}
       <div className="lg:col-span-2 space-y-6">
-        <h3 className="text-2xl font-headline text-primary">Floor Map: Section A</h3>
+        <h3 className="text-2xl font-headline text-primary">Mapa de Salón: Sección A</h3>
         <div className="grid grid-cols-3 md:grid-cols-4 gap-4">
           {TABLES.map(id => {
             const status = getTableStatus(id);
@@ -85,9 +86,9 @@ export default function OrdersPage() {
                 className={cn(
                   "h-24 rounded-xl border-2 flex flex-col items-center justify-center transition-all duration-200 shadow-sm",
                   selectedTable === id ? "border-primary bg-primary/10 shadow-primary/20 scale-105" : 
-                  status === 'occupied' ? "border-accent bg-accent/5 opacity-50 cursor-not-allowed" : "border-border hover:border-muted-foreground"
+                  status === 'ocupada' ? "border-accent bg-accent/5 opacity-50 cursor-not-allowed" : "border-border hover:border-muted-foreground"
                 )}
-                disabled={status === 'occupied'}
+                disabled={status === 'ocupada'}
               >
                 <span className="text-xl font-bold">{id}</span>
                 <span className="text-xs uppercase tracking-widest font-bold opacity-70">
@@ -101,7 +102,7 @@ export default function OrdersPage() {
         {selectedTable && (
           <Card className="border-border bg-card/50">
             <CardHeader>
-              <CardTitle className="text-lg font-headline">Digital Menu Registry</CardTitle>
+              <CardTitle className="text-lg font-headline">Registro de Menú Digital</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -127,8 +128,8 @@ export default function OrdersPage() {
         <Card className="h-full border-border bg-card sticky top-0">
           <CardHeader className="border-b border-border">
             <CardTitle className="font-headline text-primary flex items-center justify-between">
-              Current Order Details
-              {selectedTable && <Badge variant="outline" className="border-primary text-primary">T-{selectedTable}</Badge>}
+              Detalles del Pedido
+              {selectedTable && <Badge variant="outline" className="border-primary text-primary">M-{selectedTable}</Badge>}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0 flex flex-col h-[calc(100vh-16rem)]">
@@ -136,14 +137,14 @@ export default function OrdersPage() {
               {cartItems.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-muted-foreground space-y-2 opacity-50">
                   <Utensils className="w-12 h-12" />
-                  <p>Cart is empty. Select a table and items.</p>
+                  <p>Carrito vacío. Seleccione mesa e ítems.</p>
                 </div>
               ) : (
                 cartItems.map(item => (
                   <div key={item.id} className="flex items-center justify-between">
                     <div className="flex-1">
                       <p className="font-medium">{item.name}</p>
-                      <p className="text-xs text-muted-foreground">${item.price} each</p>
+                      <p className="text-xs text-muted-foreground">${item.price} c/u</p>
                     </div>
                     <div className="flex items-center gap-3">
                       <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => removeFromCart(item.id)}>
@@ -166,12 +167,12 @@ export default function OrdersPage() {
                     onClick={fetchAiPairings}
                     disabled={isAiLoading}
                   >
-                    <Sparkles className="w-4 h-4" /> {isAiLoading ? 'Analyzing...' : 'Ask AI Assistant'}
+                    <Sparkles className="w-4 h-4" /> {isAiLoading ? 'Analizando...' : 'Asistente IA'}
                   </Button>
 
                   {aiSuggestions && (
                     <div className="p-3 bg-primary/10 border border-primary/20 rounded-lg text-sm">
-                      <p className="font-bold text-primary mb-1">AI Recommendation:</p>
+                      <p className="font-bold text-primary mb-1">Recomendación IA:</p>
                       <p className="text-xs mb-2 italic">"{aiSuggestions.reasoning}"</p>
                       <div className="flex flex-wrap gap-2">
                         {aiSuggestions.complementary.map(item => (
@@ -183,20 +184,20 @@ export default function OrdersPage() {
 
                   <div className="space-y-2">
                     <Input 
-                      placeholder="Guest Name (Optional)" 
+                      placeholder="Nombre del Invitado (Opcional)" 
                       value={customerName} 
                       onChange={(e) => setCustomerName(e.target.value)}
                       className="bg-background border-border"
                     />
                     <div className="flex justify-between items-center py-2 border-t border-border mt-2">
-                      <span className="text-sm font-bold uppercase tracking-widest opacity-70">Total Amount</span>
+                      <span className="text-sm font-bold uppercase tracking-widest opacity-70">Monto Total</span>
                       <span className="text-2xl font-bold text-primary">${cartTotal.toFixed(2)}</span>
                     </div>
                     <Button 
                       className="w-full bg-accent hover:bg-accent/80 text-white font-bold h-12"
                       onClick={handleSendToKitchen}
                     >
-                      <Send className="w-4 h-4 mr-2" /> Dispatch to Kitchen
+                      <Send className="w-4 h-4 mr-2" /> Despachar a Cocina
                     </Button>
                   </div>
                </div>
@@ -207,6 +208,3 @@ export default function OrdersPage() {
     </div>
   );
 }
-
-import { cn } from '@/lib/utils';
-import { Utensils } from 'lucide-react';

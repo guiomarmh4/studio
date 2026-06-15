@@ -4,7 +4,7 @@ export interface MenuItem {
   id: string;
   name: string;
   price: number;
-  category: 'Appetizer' | 'Main' | 'Dessert' | 'Beverage' | 'Wine';
+  category: 'Entrada' | 'Principal' | 'Postre' | 'Bebida' | 'Vino';
 }
 
 export interface OrderItem extends MenuItem {

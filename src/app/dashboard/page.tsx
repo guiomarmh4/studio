@@ -8,10 +8,10 @@ export default function DashboardOverview() {
   const { activeOrders, invoices } = useRestaurant();
   
   const stats = [
-    { name: 'Active Orders', value: activeOrders.length, icon: Utensils, color: 'text-primary' },
-    { name: 'Average Time', value: '18m', icon: Clock, color: 'text-blue-400' },
-    { name: 'Billing Today', value: `$${invoices.length * 150 + (activeOrders.length * 45)}`, icon: TrendingUp, color: 'text-emerald-400' },
-    { name: 'Invoices Sent', value: invoices.length, icon: Receipt, color: 'text-accent' },
+    { name: 'Pedidos Activos', value: activeOrders.length, icon: Utensils, color: 'text-primary' },
+    { name: 'Tiempo Promedio', value: '18m', icon: Clock, color: 'text-blue-400' },
+    { name: 'Ventas de Hoy', value: `$${invoices.length * 150 + (activeOrders.length * 45)}`, icon: TrendingUp, color: 'text-emerald-400' },
+    { name: 'Docs Emitidos', value: invoices.length, icon: Receipt, color: 'text-accent' },
   ];
 
   return (
@@ -35,12 +35,12 @@ export default function DashboardOverview() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <Card className="lg:col-span-2 bg-card border-border">
           <CardHeader>
-            <CardTitle className="font-headline text-primary">Live Activity Stream</CardTitle>
+            <CardTitle className="font-headline text-primary">Flujo de Actividad en Vivo</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
               {activeOrders.length === 0 ? (
-                <p className="text-muted-foreground text-center py-12 italic">No active restaurant movement recorded.</p>
+                <p className="text-muted-foreground text-center py-12 italic">No se registra movimiento activo en el restaurante.</p>
               ) : (
                 activeOrders.map((order) => (
                   <div key={order.id} className="flex items-center gap-4 p-4 rounded-lg bg-muted/20 border border-border/50">
@@ -48,8 +48,8 @@ export default function DashboardOverview() {
                       {order.tableId}
                     </div>
                     <div className="flex-1">
-                      <p className="font-bold">Table {order.tableId} - {order.customerName || 'Walk-in'}</p>
-                      <p className="text-sm text-muted-foreground">{order.items.length} items ordered • {order.status}</p>
+                      <p className="font-bold">Mesa {order.tableId} - {order.customerName || 'Cliente sin nombre'}</p>
+                      <p className="text-sm text-muted-foreground">{order.items.length} ítems pedidos • {order.status === 'pending' ? 'Pendiente' : order.status === 'preparing' ? 'Preparando' : 'Listo'}</p>
                     </div>
                     <div className="text-right">
                       <p className="font-bold text-primary">${order.total}</p>
@@ -64,12 +64,12 @@ export default function DashboardOverview() {
 
         <Card className="bg-card border-border">
           <CardHeader>
-            <CardTitle className="font-headline text-primary">Server Efficiency</CardTitle>
+            <CardTitle className="font-headline text-primary">Eficiencia del Servicio</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <div className="flex justify-between text-sm font-medium">
-                <span>Kitchen Readiness</span>
+                <span>Preparación de Cocina</span>
                 <span>85%</span>
               </div>
               <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
@@ -78,7 +78,7 @@ export default function DashboardOverview() {
             </div>
             <div className="space-y-2">
               <div className="flex justify-between text-sm font-medium">
-                <span>Table Turnover</span>
+                <span>Rotación de Mesas</span>
                 <span>72%</span>
               </div>
               <div className="w-full h-2 bg-muted rounded-full overflow-hidden">

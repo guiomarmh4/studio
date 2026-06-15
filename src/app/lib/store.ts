@@ -16,12 +16,12 @@ interface RestaurantContextType {
 }
 
 const MENU: MenuItem[] = [
-  { id: '1', name: 'Wagyu Ribeye', price: 85, category: 'Main' },
-  { id: '2', name: 'Truffle Risotto', price: 42, category: 'Main' },
-  { id: '3', name: 'Lobster Bisque', price: 24, category: 'Appetizer' },
-  { id: '4', name: 'Cabernet Sauvignon', price: 120, category: 'Wine' },
-  { id: '5', name: 'Chardonnay Reserve', price: 95, category: 'Wine' },
-  { id: '6', name: 'Chocolate Fondant', price: 18, category: 'Dessert' },
+  { id: '1', name: 'Wagyu Ribeye', price: 85, category: 'Principal' },
+  { id: '2', name: 'Risotto de Trufa', price: 42, category: 'Principal' },
+  { id: '3', name: 'Bisque de Langosta', price: 24, category: 'Entrada' },
+  { id: '4', name: 'Cabernet Sauvignon', price: 120, category: 'Vino' },
+  { id: '5', name: 'Chardonnay Reserva', price: 95, category: 'Vino' },
+  { id: '6', name: 'Fondant de Chocolate', price: 18, category: 'Postre' },
 ];
 
 const RestaurantContext = createContext<RestaurantContextType | undefined>(undefined);
@@ -29,14 +29,14 @@ const RestaurantContext = createContext<RestaurantContextType | undefined>(undef
 export const RestaurantProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [orders, setOrders] = useState<Order[]>([]);
   const [clients, setClients] = useState<Client[]>([
-    { id: 'c1', name: 'Aurelio Smith', email: 'asmith@example.com', taxId: '20123456789', address: '123 Gourmet St.' }
+    { id: 'c1', name: 'Aurelio Smith', email: 'asmith@example.com', taxId: '20123456789', address: 'Calle Gourmet 123.' }
   ]);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
 
   const createOrder = useCallback((tableId: number, items: OrderItem[], customerName?: string) => {
     const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const newOrder: Order = {
-      id: `ord-${Date.now()}`,
+      id: `ped-${Date.now()}`,
       tableId,
       items,
       customerName,
@@ -58,7 +58,7 @@ export const RestaurantProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const createInvoice = useCallback((invoice: Omit<Invoice, 'id' | 'date'>) => {
     const newInvoice: Invoice = {
       ...invoice,
-      id: `inv-${Date.now()}`,
+      id: `fac-${Date.now()}`,
       date: new Date(),
     };
     setInvoices(prev => [newInvoice, ...prev]);
@@ -85,6 +85,6 @@ export const RestaurantProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
 export const useRestaurant = () => {
   const context = useContext(RestaurantContext);
-  if (!context) throw new Error('useRestaurant must be used within a RestaurantProvider');
+  if (!context) throw new Error('useRestaurant debe ser usado dentro de un RestaurantProvider');
   return context;
 };

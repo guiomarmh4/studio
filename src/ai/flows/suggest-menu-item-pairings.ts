@@ -1,11 +1,11 @@
 'use server';
 /**
- * @fileOverview This file implements a Genkit flow for suggesting complementary menu items
- * and upsell opportunities based on a customer's current order.
+ * @fileOverview Este archivo implementa un flujo de Genkit para sugerir platos complementarios
+ * y oportunidades de venta incremental basadas en el pedido actual de un cliente.
  *
- * - suggestMenuItemPairings - A function that suggests menu pairings and upsells.
- * - SuggestMenuItemPairingsInput - The input type for the suggestMenuItemPairings function.
- * - SuggestMenuItemPairingsOutput - The return type for the suggestMenuItemPairings function.
+ * - suggestMenuItemPairings - Una función que sugiere maridajes y ventas incrementales.
+ * - SuggestMenuItemPairingsInput - El tipo de entrada para la función.
+ * - SuggestMenuItemPairingsOutput - El tipo de retorno para la función.
  */
 
 import {ai} from '@/ai/genkit';
@@ -14,7 +14,7 @@ import {z} from 'genkit';
 const SuggestMenuItemPairingsInputSchema = z.object({
   orderItems: z
     .array(z.string())
-    .describe('A list of menu items currently in the customer\u0027s order.'),
+    .describe('Una lista de platos del menú actualmente en el pedido del cliente.'),
 });
 export type SuggestMenuItemPairingsInput = z.infer<
   typeof SuggestMenuItemPairingsInputSchema
@@ -23,13 +23,13 @@ export type SuggestMenuItemPairingsInput = z.infer<
 const SuggestMenuItemPairingsOutputSchema = z.object({
   complementaryItems: z
     .array(z.string())
-    .describe('Suggested items that pair well with the current order.'),
+    .describe('Ítems sugeridos que combinan bien con el pedido actual.'),
   upsellItems: z
     .array(z.string())
-    .describe('Suggested items that represent an upsell opportunity.'),
+    .describe('Ítems sugeridos que representan una oportunidad de venta incremental.'),
   reasoning: z
     .string()
-    .describe('A brief explanation for the suggested pairings and upsells.'),
+    .describe('Una breve explicación en ESPAÑOL de por qué se sugieren estos maridajes y ventas.'),
 });
 export type SuggestMenuItemPairingsOutput = z.infer<
   typeof SuggestMenuItemPairingsOutputSchema
@@ -45,17 +45,18 @@ const prompt = ai.definePrompt({
   name: 'suggestMenuItemPairingsPrompt',
   input: {schema: SuggestMenuItemPairingsInputSchema},
   output: {schema: SuggestMenuItemPairingsOutputSchema},
-  prompt: `You are an expert sommelier and restaurant upseller for a high-end restaurant named GastroConnect.
-Your goal is to intelligently suggest complementary menu items and upsell opportunities based on a customer's current order to enhance their dining experience and increase the average order value.
-Consider the flavors, ingredients, and typical dining experience to provide sophisticated and appealing suggestions.
-Always explain your reasoning briefly.
+  prompt: `Eres un sommelier experto y estratega de ventas para un restaurante de alta gama llamado GastroConnect.
+Tu objetivo es sugerir inteligentemente platos complementarios y oportunidades de venta (upselling) basados en el pedido actual del cliente para mejorar su experiencia gastronómica y aumentar el valor promedio del pedido.
+Considera los sabores, ingredientes y la experiencia típica de una cena de lujo para proporcionar sugerencias sofisticadas y atractivas.
 
-Current order items:
+IMPORTANTE: Responde SIEMPRE en ESPAÑOL. El razonamiento debe ser elegante y profesional.
+
+Platos en el pedido actual:
 {{#each orderItems}}
 - {{{this}}}
 {{/each}}
 
-Provide your suggestions in a JSON format matching the output schema.`,
+Proporciona tus sugerencias en formato JSON siguiendo el esquema de salida.`,
 });
 
 const suggestMenuItemPairingsFlow = ai.defineFlow(
