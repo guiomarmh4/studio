@@ -23,7 +23,7 @@ const MENU_NAVEGACION = [
   { name: 'Pedidos', href: '/dashboard/orders', icon: Utensils },
   { name: 'Cocina', href: '/dashboard/kitchen', icon: ChefHat },
   { name: 'Facturación', href: '/dashboard/billing', icon: Receipt },
-  { name: 'Archivo', href: '/dashboard/history', icon: History },
+  { name: 'Historial', href: '/dashboard/history', icon: History },
   { name: 'Clientes', href: '/dashboard/clients', icon: Users },
 ];
 
