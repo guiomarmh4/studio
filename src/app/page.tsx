@@ -6,8 +6,8 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 export default function Home() {
   return (
     <div className="flex-1 flex flex-col items-center justify-center p-6 space-y-12">
-      <div className="text-center space-y-4 max-w-2xl">
-        <h1 className="text-7xl font-headline text-primary tracking-tighter font-bold">GastroConnect</h1>
+      <div className="text-center space-y-4 max-w-4xl">
+        <h1 className="text-6xl md:text-7xl font-headline text-primary tracking-tighter font-bold">Grupo sabores del Peru-connect</h1>
         <p className="text-xl text-muted-foreground font-body max-w-lg mx-auto">
           El sistema operativo definitivo para restaurantes de alta gama. Gestión impecable entre servicio, cocina y contabilidad.
         </p>

@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'GastroConnect | Portal de Servicio Premium',
+  title: 'Grupo sabores del Peru-connect | Portal de Servicio Premium',
   description: 'Gestión digital para experiencias culinarias de alto nivel.',
 };
 

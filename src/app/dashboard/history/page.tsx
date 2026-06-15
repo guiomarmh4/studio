@@ -22,7 +22,7 @@ export default function HistoryPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `auditoria-gastroconnect-${new Date().toISOString().split('T')[0]}.json`;
+    link.download = `auditoria-sabores-peru-${new Date().toISOString().split('T')[0]}.json`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -37,7 +37,7 @@ export default function HistoryPage() {
         <h3 className="text-2xl font-headline text-primary">Historial de Documentos Emitidos</h3>
         <div className="flex gap-2">
            <Button variant="outline" size="sm" className="border-border" onClick={handleExport}>
-              <Download className="w-4 h-4 mr-2" /> Exportar Auditoría
+              <Download className="w-4 h-4 mr-2" /> Exportar Log de Auditoría
            </Button>
         </div>
       </div>

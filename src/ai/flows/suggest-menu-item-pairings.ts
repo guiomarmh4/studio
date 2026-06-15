@@ -45,7 +45,7 @@ const prompt = ai.definePrompt({
   name: 'suggestMenuItemPairingsPrompt',
   input: {schema: SuggestMenuItemPairingsInputSchema},
   output: {schema: SuggestMenuItemPairingsOutputSchema},
-  prompt: `Eres un sommelier experto y estratega de ventas para un restaurante de alta gama llamado GastroConnect.
+  prompt: `Eres un sommelier experto y estratega de ventas para un restaurante de alta gama llamado Grupo sabores del Peru-connect.
 Tu objetivo es sugerir inteligentemente platos complementarios y oportunidades de venta (upselling) basados en el pedido actual del cliente para mejorar su experiencia gastronómica y aumentar el valor promedio del pedido.
 Considera los sabores, ingredientes y la experiencia típica de una cena de lujo para proporcionar sugerencias sofisticadas y atractivas.
 
