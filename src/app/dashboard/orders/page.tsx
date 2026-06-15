@@ -11,7 +11,7 @@ import { toast } from '@/hooks/use-toast';
 import { suggestMenuItemPairings } from '@/ai/flows/suggest-menu-item-pairings';
 import { cn } from '@/lib/utils';
 
-const TABLES = Array.from({ length: 12 }, (_, i) => i + 1);
+const MESAS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 export default function OrdersPage() {
   const { menuItems, createOrder, activeOrders } = useRestaurant();
@@ -50,7 +50,7 @@ export default function OrdersPage() {
     createOrder(selectedTable, cartItems, customerName);
     toast({
       title: "Pedido Enviado",
-      description: `El pedido para la Mesa ${selectedTable} ha sido enviado a cocina.`,
+      description: `El pedido para la Mesa ${selectedTable} ha sido enviado a la cocina.`,
     });
     setCurrentCart({});
     setSelectedTable(null);
@@ -59,13 +59,16 @@ export default function OrdersPage() {
   };
 
   const fetchAiPairings = async () => {
-    if (cartItems.length === 0) return;
+    if (cartItems.length === 0) {
+      toast({ title: "Carrito vacío", description: "Agrega platos para recibir sugerencias de la IA." });
+      return;
+    }
     setIsAiLoading(true);
     try {
       const res = await suggestMenuItemPairings({ orderItems: cartItems.map(i => i.name) });
       setAiSuggestions({ complementary: res.complementaryItems, reasoning: res.reasoning });
     } catch (err) {
-      toast({ title: "Error de IA", description: "No se pudieron obtener sugerencias", variant: "destructive" });
+      toast({ title: "Error de IA", description: "No se pudieron obtener sugerencias en este momento.", variant: "destructive" });
     } finally {
       setIsAiLoading(false);
     }
@@ -73,11 +76,11 @@ export default function OrdersPage() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 h-full">
-      {/* Table Grid */}
+      {/* Mapa de Mesas */}
       <div className="lg:col-span-2 space-y-6">
-        <h3 className="text-2xl font-headline text-primary">Mapa de Salón: Sección A</h3>
+        <h3 className="text-2xl font-headline text-primary">Mapa de Salón: Área Principal</h3>
         <div className="grid grid-cols-3 md:grid-cols-4 gap-4">
-          {TABLES.map(id => {
+          {MESAS.map(id => {
             const status = getTableStatus(id);
             return (
               <button
@@ -102,7 +105,7 @@ export default function OrdersPage() {
         {selectedTable && (
           <Card className="border-border bg-card/50">
             <CardHeader>
-              <CardTitle className="text-lg font-headline">Registro de Menú Digital</CardTitle>
+              <CardTitle className="text-lg font-headline">Menú Digital Gastronómico</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -123,13 +126,13 @@ export default function OrdersPage() {
         )}
       </div>
 
-      {/* Cart Side Panel */}
+      {/* Panel Lateral del Pedido */}
       <div className="space-y-6">
         <Card className="h-full border-border bg-card sticky top-0">
           <CardHeader className="border-b border-border">
             <CardTitle className="font-headline text-primary flex items-center justify-between">
               Detalles del Pedido
-              {selectedTable && <Badge variant="outline" className="border-primary text-primary">M-{selectedTable}</Badge>}
+              {selectedTable && <Badge variant="outline" className="border-primary text-primary">MESA-{selectedTable}</Badge>}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0 flex flex-col h-[calc(100vh-16rem)]">
@@ -137,7 +140,7 @@ export default function OrdersPage() {
               {cartItems.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-muted-foreground space-y-2 opacity-50">
                   <Utensils className="w-12 h-12" />
-                  <p>Carrito vacío. Seleccione mesa e ítems.</p>
+                  <p>Carrito vacío. Seleccione mesa y platos.</p>
                 </div>
               ) : (
                 cartItems.map(item => (
@@ -167,12 +170,12 @@ export default function OrdersPage() {
                     onClick={fetchAiPairings}
                     disabled={isAiLoading}
                   >
-                    <Sparkles className="w-4 h-4" /> {isAiLoading ? 'Analizando...' : 'Asistente IA'}
+                    <Sparkles className="w-4 h-4" /> {isAiLoading ? 'Analizando maridajes...' : 'Asistente Sommelier IA'}
                   </Button>
 
                   {aiSuggestions && (
                     <div className="p-3 bg-primary/10 border border-primary/20 rounded-lg text-sm">
-                      <p className="font-bold text-primary mb-1">Recomendación IA:</p>
+                      <p className="font-bold text-primary mb-1">Recomendación Gourmet:</p>
                       <p className="text-xs mb-2 italic">"{aiSuggestions.reasoning}"</p>
                       <div className="flex flex-wrap gap-2">
                         {aiSuggestions.complementary.map(item => (
@@ -190,14 +193,14 @@ export default function OrdersPage() {
                       className="bg-background border-border"
                     />
                     <div className="flex justify-between items-center py-2 border-t border-border mt-2">
-                      <span className="text-sm font-bold uppercase tracking-widest opacity-70">Monto Total</span>
+                      <span className="text-sm font-bold uppercase tracking-widest opacity-70">Total a Pagar</span>
                       <span className="text-2xl font-bold text-primary">${cartTotal.toFixed(2)}</span>
                     </div>
                     <Button 
                       className="w-full bg-accent hover:bg-accent/80 text-white font-bold h-12"
                       onClick={handleSendToKitchen}
                     >
-                      <Send className="w-4 h-4 mr-2" /> Despachar a Cocina
+                      <Send className="w-4 h-4 mr-2" /> DESPACHAR A COCINA
                     </Button>
                   </div>
                </div>

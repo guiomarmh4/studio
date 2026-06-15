@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
-const NAV_ITEMS = [
+const MENU_NAVEGACION = [
   { name: 'Resumen', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Pedidos', href: '/dashboard/orders', icon: Utensils },
   { name: 'Cocina', href: '/dashboard/kitchen', icon: ChefHat },
@@ -32,23 +32,23 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
     <RestaurantProvider>
       <div className="flex h-screen bg-background overflow-hidden">
-        {/* Sidebar */}
-        <aside className="w-64 border-r border-border bg-card flex flex-col">
+        {/* Barra Lateral */}
+        <aside className="w-64 border-r border-border bg-card flex flex-col shadow-xl">
           <div className="p-6">
             <Link href="/" className="flex items-center gap-2">
-              <span className="text-2xl font-headline text-primary">GastroConnect</span>
+              <span className="text-2xl font-headline text-primary font-bold tracking-tighter">GastroConnect</span>
             </Link>
           </div>
 
           <nav className="flex-1 px-4 space-y-1">
-            {NAV_ITEMS.map((item) => (
+            {MENU_NAVEGACION.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-3 px-4 py-3 rounded-md text-sm transition-colors font-medium",
+                  "flex items-center gap-3 px-4 py-3 rounded-md text-sm transition-all font-medium",
                   pathname === item.href 
-                    ? "bg-primary/10 text-primary" 
+                    ? "bg-primary/10 text-primary shadow-sm" 
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
@@ -65,21 +65,21 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   <AvatarFallback>JV</AvatarFallback>
                 </Avatar>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold truncate">Julian V.</p>
-                  <p className="text-xs text-muted-foreground truncate">Maitre d'</p>
+                  <p className="text-sm font-bold truncate">Julián V.</p>
+                  <p className="text-xs text-muted-foreground truncate">Maitre d'Hôtel</p>
                 </div>
-                <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive">
+                <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive transition-colors">
                   <LogOut className="w-4 h-4" />
                 </Button>
              </div>
           </div>
         </aside>
 
-        {/* Main Content Area */}
+        {/* Área de Contenido Principal */}
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="h-16 border-b border-border bg-card flex items-center justify-between px-8">
-            <h2 className="text-xl font-headline text-primary">
-              {NAV_ITEMS.find(item => item.href === pathname)?.name || 'Panel de Control'}
+          <header className="h-16 border-b border-border bg-card flex items-center justify-between px-8 z-20">
+            <h2 className="text-xl font-headline text-primary font-bold">
+              {MENU_NAVEGACION.find(item => item.href === pathname)?.name || 'Panel de Gestión'}
             </h2>
             <div className="flex items-center gap-4">
                <Button variant="ghost" size="icon" className="relative">
@@ -87,10 +87,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   <span className="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full border-2 border-card" />
                </Button>
                <div className="h-8 w-px bg-border" />
-               <span className="text-sm text-muted-foreground font-medium">Área de Servicio A</span>
+               <span className="text-sm text-muted-foreground font-medium uppercase tracking-widest text-[10px]">Servicio Sección A</span>
             </div>
           </header>
-          <main className="flex-1 overflow-auto p-8 relative">
+          <main className="flex-1 overflow-auto p-8 relative bg-[#1c1a19]">
             {children}
           </main>
         </div>

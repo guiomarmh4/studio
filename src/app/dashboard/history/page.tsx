@@ -6,16 +6,37 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Printer, Download, Eye } from 'lucide-react';
+import { toast } from '@/hooks/use-toast';
 
 export default function HistoryPage() {
   const { invoices, clients } = useRestaurant();
+
+  const handleExport = () => {
+    if (invoices.length === 0) {
+      toast({ title: "Sin datos", description: "No hay facturas para exportar.", variant: "destructive" });
+      return;
+    }
+    
+    const data = JSON.stringify(invoices, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `auditoria-gastroconnect-${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    
+    toast({ title: "Exportación exitosa", description: "El log de auditoría ha sido descargado." });
+  };
 
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <h3 className="text-2xl font-headline text-primary">Archivo de Historial de Documentos</h3>
         <div className="flex gap-2">
-           <Button variant="outline" size="sm" className="border-border">
+           <Button variant="outline" size="sm" className="border-border" onClick={handleExport}>
               <Download className="w-4 h-4 mr-2" /> Exportar Log de Auditoría
            </Button>
         </div>
@@ -30,7 +51,7 @@ export default function HistoryPage() {
                 <TableHead>Fecha y Hora</TableHead>
                 <TableHead>Cliente</TableHead>
                 <TableHead>Tipo</TableHead>
-                <TableHead>Monto</TableHead>
+                <TableHead>Monto Total</TableHead>
                 <TableHead className="text-right">Acciones</TableHead>
               </TableRow>
             </TableHeader>
@@ -48,7 +69,7 @@ export default function HistoryPage() {
                     <TableRow key={inv.id}>
                       <TableCell className="font-mono text-xs text-muted-foreground">{inv.id}</TableCell>
                       <TableCell>{new Date(inv.date).toLocaleDateString()} {new Date(inv.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</TableCell>
-                      <TableCell>{client?.name || 'Huésped Estándar'}</TableCell>
+                      <TableCell>{client?.name || 'Cliente Estándar'}</TableCell>
                       <TableCell>
                         <Badge variant={inv.type === 'factura' ? 'default' : 'secondary'} className={inv.type === 'factura' ? 'bg-accent text-white' : ''}>
                           {inv.type.toUpperCase()}
